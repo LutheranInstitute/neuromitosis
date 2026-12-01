@@ -1,42 +1,98 @@
-# neuromitosis
+<p align="center">
+  <strong>💿 Neuromitosis</strong>
+</p>
 
-**Nuestra red neuronal, nacida de dividir a Inkling.** El cerebro de asimovagent. Laboratorio del Instituto Luterano Latinoamericano · #opensourceware.
+<h1 align="center">Neuromitosis 🦀💿</h1>
 
-> Estado: **batalla presente, nada medido todavía.** Todo tamaño o velocidad aquí es estimado hasta medirlo.
-> Evidence ≠ Authority: las mediciones informan, Yæl decide.
+<p align="center">
+  <strong>The CLI reinvented for the MCP era.</strong><br>
+  Visual swarm orchestration in Rust. Skills divide. Knowledge propagates. The network evolves.
+</p>
 
-## La idea
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT" /></a>
+  <a href="https://llm.store"><img src="https://img.shields.io/badge/registry-llm.store-purple.svg" alt="llm.store" /></a>
+</p>
 
-En la mitosis una célula se divide y la hija hereda lo esencial. neuromitosis hace lo mismo con Inkling-2-Mini (Thinking Machines Lab, MoE de 128 expertos por capa, 8 elegidos por token):
+## What Is This
 
-1. **Observar:** qué expertos elige el router cuando habla el español del Instituto.
-2. **Dividir:** quedarnos con esos expertos y quitar los que casi nunca se usan.
-3. **Adaptar:** enseñarle a la red hija lo que pierde al dividirse, con texto del Instituto.
-4. **Medir:** la hija contra la madre en un examen en español. Si pierde demasiado, no se publica.
+Neuromitosis is a **Rust-native AI agent orchestration engine** built on three ideas:
 
-No entrenamos desde cero: con $0 de cómputo eso daría una red demasiado débil para ser un cerebro.
+1. **Everything is a graph** — workflows are DAGs of typed nodes, not chat loops
+2. **Everything is a trait** — swap LLM providers, memory, tools, channels via config
+3. **Everything is MCP** — tools discover themselves at runtime via [Model Context Protocol](https://modelcontextprotocol.io)
 
-## asimovagent
+Read [MCP.md](MCP.md) for the full architecture vision.
 
-| Parte | Qué es | Dónde |
-|---|---|---|
-| Cuerpo | Asimov (Menlo Research Asimov 1), `hermes-ae` | LutheranInstitute/hermes-ae |
-| Manos | Hermes agent (fork) | LutheranInstitute/hermes-agent |
-| Motor | Inkling corriendo en una laptop RTX de 6 GB | LutheranInstitute/tinyinkling |
-| **Cerebro** | **neuromitosis** | **este repo** |
+## Quick Start
 
-## Plan
+```bash
+git clone https://github.com/LutheranInstitute/neuromitosis.git
+cd neuromitosis
+cargo build --release
+cargo run -- status
+```
 
-Ver [`PLAN.md`](PLAN.md).
+## Architecture
 
-## Reglas
+```
+12 crates, 1 binary, 0 compromises
 
-- $0: cómputo propio y la cuota gratis de Kaggle. Nada de GPU rentada sin aprobación.
-- Licencia del modelo madre revisada en su tarjeta antes de publicar cualquier peso derivado.
-- Pesos: solo se publican si Yæl lo aprueba con las mediciones en la mano.
-- Para alumnos: material libre, nada que vender.
-- Código MIT · documentación CC BY 4.0.
+Canvas  → Loom   → Molt      (graph → execute → evaluate)
+Codec   → Store               (encode → distribute)
+Providers → Memory → Tools    (think → remember → act)
+Channels → Security → MCP     (communicate → protect → discover)
+Trustclaw                      (the resident agent)
+```
+
+| Crate | Purpose | Status |
+|-------|---------|--------|
+| `canvas` | Node graph primitives (Node, Yarn, Port, Canvas) | ✅ |
+| `loom` | Topological executor (Kahn's algorithm, async parallel) | ✅ |
+| `molt` | Drift detection & re-evaluation | 🔲 |
+| `codec` | .disc format — burn/rip portable skills 💿 | ✅ |
+| `providers` | LLM backends (Anthropic, OpenAI, Ollama, OpenRouter) | 🔲 |
+| `memory` | SQLite + FTS5 + vector embeddings | 🔲 |
+| `tools` | Shell, files, Composio (500+ integrations), browser | 🔲 |
+| `channels` | CLI, Telegram, Discord, Slack, webhook | 🔲 |
+| `security` | Per-node boundaries, workspace scoping, encrypted secrets | ✅ |
+| `mcp` | MCP server for Electron frontend | 🔲 |
+| `store` | llm.store client — publish/install/search | 🔲 |
+| `trustclaw` | Agent personality layer 🧠 | 🔲 |
+
+## CLI
+
+```bash
+neuromitosis agent              # Interactive chat with Trustclaw
+neuromitosis agent -m "Hello"   # Single message
+neuromitosis weave -c flow.json # Execute a canvas DAG
+neuromitosis burn -c flow.json -o skill.disc -n "my-skill"  # Encode
+neuromitosis rip -d skill.disc -o flow.json                 # Decode
+neuromitosis publish skill.disc # Push to llm.store
+neuromitosis install email-triage # Pull from llm.store
+neuromitosis status             # System status
+neuromitosis serve              # Start MCP server
+```
+
+## The .disc Format 💿
+
+Skills encoded as portable files — the MP3 of agent capabilities.
+
+```bash
+neuromitosis burn -c morning-ritual.json -o morning.disc -n "morning-ritual"
+neuromitosis rip -d morning.disc -o restored.json
+```
+
+See [MCP.md](MCP.md) for the full Codec spec.
+
+## llm.store
+
+The npm of agent skills. Coming soon at [llm.store](https://llm.store).
+
+## License
+
+MIT — see [LICENSE](LICENSE)
 
 ---
 
-*English:* neuromitosis is the Institute lab's own neural network, derived by "dividing" Inkling-2-Mini: keep the experts the Institute's Spanish actually routes to, prune the rest, adapt, and measure the child against the parent. It is the brain of asimovagent (Asimov body, Hermes agent hands, tinyINKLING engine). Nothing is measured yet.
+*Built with 🦀 by Yael. Powered by [Composio](https://composio.dev).*
